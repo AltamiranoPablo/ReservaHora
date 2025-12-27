@@ -1,20 +1,23 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using ReservaHora.Models;
 
-namespace ReservaHora.Pages
-{
+namespace ReservaHora.Pages { 
+
     public class IndexModel : PageModel
     {
-        private readonly ILogger<IndexModel> _logger;
+        private readonly AppDbContext _db;
+        public IndexModel(AppDbContext db) => _db = db;
 
-        public IndexModel(ILogger<IndexModel> logger)
+        public List<Servicios> Servicios { get; set; } = [];
+
+        public async Task OnGetAsync()
         {
-            _logger = logger;
-        }
-
-        public void OnGet()
-        {
-
+            Servicios = await _db.Servicios
+                .Where(s => s.Activo)
+                .OrderBy(s => s.NombreServicio)
+                .ToListAsync();
         }
     }
 }

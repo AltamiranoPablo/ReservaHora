@@ -1,0 +1,13 @@
+﻿@page
+@model FechaModel
+
+<h2>Selecciona una fecha</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="ServicioId" />
+    <label>Fecha:</label>
+    <input type="date" name="Fecha" value="@Model.Fecha.ToString("yyyy-MM-dd")" />
+    <br /><br />
+    <button type="submit">Continuar</button>
+    <a href="/">Volver</a>
+</form>

@@ -1,0 +1,26 @@
+﻿@page
+@model HoraModel
+
+<h2>Selecciona una hora</h2>
+<p>Fecha: <strong>@Model.Fecha.ToString("yyyy-MM-dd")</strong></p>
+
+<ul>
+    @foreach (var s in Model.Slots)
+    {
+        if (s.Disponible)
+        {
+            <li>
+                @s.Hora.ToString("HH:mm") - Disponible
+                <a href="/Datos?servicioId=@Model.ServicioId&fecha=@Model.Fecha.ToString("yyyy-MM-dd")&hora=@s.Hora.ToString("HH:mm")">Elegir</a>
+            </li>
+        }
+        else
+        {
+            <li>@s.Hora.ToString("HH:mm") - Ocupada</li>
+        }
+    }
+</ul>
+
+<p>
+    <a href="/Fecha?servicioId=@Model.ServicioId">Volver</a>
+</p>

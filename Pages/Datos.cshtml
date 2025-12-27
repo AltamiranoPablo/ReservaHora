@@ -1,0 +1,47 @@
+﻿@page
+@model DatosModel
+
+<h2>Ingrese sus datos</h2>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMsg))
+{
+    <p style="color:red">@Model.ErrorMsg</p>
+}
+
+<form method="post">
+    <input type="hidden" asp-for="ServicioId" />
+    <input type="hidden" asp-for="Fecha" />
+    <input type="hidden" asp-for="Hora" />
+
+    <p>Fecha: <strong>@Model.Fecha.ToString("yyyy-MM-dd")</strong> — Hora: <strong>@Model.Hora</strong></p>
+
+    <div>
+        <label>Nombre completo *</label><br />
+        <input asp-for="Nombre" />
+        <span style="color:red" asp-validation-for="Nombre"></span>
+    </div>
+
+    <div>
+        <label>Correo electrónico *</label><br />
+        <input asp-for="Correo" />
+        <span style="color:red" asp-validation-for="Correo"></span>
+    </div>
+
+    <div>
+        <label>Teléfono (opcional)</label><br />
+        <input asp-for="Telefono" />
+    </div>
+
+    <div>
+        <label>Comentario (opcional)</label><br />
+        <textarea asp-for="Comentario"></textarea>
+    </div>
+
+    <br />
+    <button type="submit">Confirmar</button>
+    <a href="/Hora?servicioId=@Model.ServicioId&fecha=@Model.Fecha.ToString("yyyy-MM-dd")">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

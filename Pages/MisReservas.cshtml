@@ -1,0 +1,53 @@
+﻿@page
+@model MisReservasModel
+
+<h2>Mis reservas</h2>
+
+<form method="post" asp-page-handler="Buscar">
+    <label>Correo electrónico</label><br />
+    <input asp-for="Correo" />
+    <button type="submit">Buscar</button>
+    <a href="/">Volver al inicio</a>
+</form>
+
+@if (Model.Reservas.Count > 0)
+{
+    <hr />
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Servicio</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Estado</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Reservas)
+            {
+                <tr>
+                    <td>R-@r.IdReserva</td>
+                    <td>@r.IdServicioNavigation?.NombreServicio</td>
+                    <td>@r.FechaReserva.ToString("yyyy-MM-dd")</td>
+                    <td>@r.HoraReserva.ToString("HH:mm")</td>
+                    <td>@r.EstadoReserva</td>
+                    <td>
+                        @if (r.EstadoReserva == "Confirmada")
+                        {
+                            <form method="post" asp-page-handler="Cancelar">
+                                <input type="hidden" name="idReserva" value="@r.IdReserva" />
+                                <button type="submit">Cancelar</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

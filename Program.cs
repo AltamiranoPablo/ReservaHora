@@ -1,7 +1,16 @@
+using Microsoft.EntityFrameworkCore;
+using ReservaHora.Models;
+using ReservaHora.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<ReservaService>();
 
 var app = builder.Build();
 

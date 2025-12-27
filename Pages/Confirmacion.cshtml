@@ -1,0 +1,15 @@
+﻿@page
+@model ConfirmacionModel
+
+<h2>¡Reserva confirmada!</h2>
+
+<p><strong>Código:</strong> R-@Model.Reserva!.IdReserva</p>
+<p><strong>Servicio:</strong> @Model.Reserva!.IdServicioNavigation?.NombreServicio</p>
+<p><strong>Fecha:</strong> @Model.Reserva!.FechaReserva.ToString("yyyy-MM-dd")</p>
+<p><strong>Hora:</strong> @Model.Reserva!.HoraReserva.ToString("HH:mm")</p>
+<p><strong>Nombre:</strong> @Model.Reserva!.NombreUsuario</p>
+<p><strong>Correo:</strong> @Model.Reserva!.CorreoUsuario</p>
+
+<p>
+    <a href="/MisReservas">Ver mis reservas</a> | <a href="/">Volver al inicio</a>
+</p>
